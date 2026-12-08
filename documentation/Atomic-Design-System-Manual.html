@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Atomic Design System Manual — Pangasinan Heritage Showcase</title>
+    <style>
+      :root { color: #173c3d; background: #fff; font: 10pt/1.55 Arial, Helvetica, sans-serif; }
+      * { box-sizing: border-box; }
+      body { max-width: 980px; margin: 0 auto; padding: 2rem; }
+      h1 { margin: 0 0 .5rem; font-size: 30pt; line-height: 1.1; }
+      h2 { margin: 1.8rem 0 .55rem; font-size: 18pt; }
+      h3 { margin: 0 0 .4rem; font-size: 12pt; }
+      .kicker, .level { color: #176f70; font-size: 8pt; font-weight: bold; letter-spacing: .1em; text-transform: uppercase; }
+      .intro { color: #526565; font-size: 12pt; }
+      .warning { border-left: 4px solid #bb634d; background: #f8ece5; padding: .7rem 1rem; }
+      .preview { display: grid; max-width: 430px; grid-template-columns: 35% 65%; overflow: hidden; border: 1px solid #d5dfd9; border-radius: 12px; }
+      .preview-photo { width: 100%; height: 100%; min-height: 145px; object-fit: cover; }
+      .art { position: relative; min-height: 145px; background: linear-gradient(#c5ddd3 0 48%, #57918c 49%); }
+      .art:after { position: absolute; right: -15px; bottom: 20%; left: -15px; height: 45%; border-radius: 50% 50% 0 0; background: #356e65; content: ""; }
+      .preview-copy { align-self: center; padding: 14px; }
+      .preview-copy small { color: #176f70; font-weight: bold; text-transform: uppercase; }
+      .preview-copy p { color: #526565; }
+      .badge { display: inline-block; border-radius: 20px; background: #f0dfc2; padding: 4px 8px; font-size: 8pt; }
+      .tokens { display: flex; flex-wrap: wrap; gap: 8px; }
+      .token { display: inline-flex; align-items: center; gap: 6px; border: 1px solid #d5dfd9; border-radius: 6px; padding: 6px; font-size: 8pt; }
+      .swatch { width: 18px; height: 18px; border: 1px solid #ddd; border-radius: 4px; }
+      .button { display: inline-block; border-radius: 7px; background: #173c3d; padding: 8px 12px; color: white; font-weight: bold; }
+      .nav-preview { display: flex; flex-wrap: wrap; gap: 8px; border: 1px solid #d5dfd9; padding: 10px; }
+      .nav-preview span { border-radius: 5px; background: #eef4ed; padding: 5px 8px; }
+      .component { margin: .65rem 0; border: 1px solid #d5dfd9; border-radius: 8px; padding: .8rem 1rem; break-inside: avoid; }
+      .component p { margin: .2rem 0; }
+      code { overflow-wrap: anywhere; color: #173c3d; font-size: 8pt; }
+      li { margin: .3rem 0; }
+      @page { size: A4; margin: 15mm; }
+      @media print {
+        body { max-width: none; padding: 0; }
+        h2 { break-after: avoid; }
+        .component, .preview, .warning { break-inside: avoid; }
+      }
+      @media (max-width: 620px) {
+        body { padding: 1rem; }
+        .preview { grid-template-columns: 1fr; }
+        .art { min-height: 110px; }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <p class="kicker">Activity 1 · Deliverable 1.2</p>
+      <h1>Atomic Design System Manual</h1>
+      <p class="intro">A reusable, responsive component library for a careful, content-led Pangasinan heritage showcase. Framework: React with Next.js 14 App Router.</p>
+    </header>
+
+    <section>
+      <h2>Rendered visual preview</h2>
+      <p>This card illustrates the current destination content. The live <code>/components/</code> catalogue renders the actual React component. Photo identity, credit, and reuse permission require verification.</p>
+      <div class="preview">
+        <img class="preview-photo" src="../app/assets/Hundred Islands, Alaminos.jpg" alt="Islands and a pier surrounded by turquoise water">
+        <div class="preview-copy">
+          <small>Alaminos · Pangasinan</small>
+          <h3>Hundred Islands</h3>
+          <p>Discover a coastal landscape of green islands and blue water, with opportunities for island hopping and enjoying the view.</p>
+          <span class="badge">Draft description · verify before publishing</span>
+          <p>Reference: <a href="https://www.tourism.gov.ph/destination/ilocos-region/pangasinan/">Department of Tourism</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Visual system</h2>
+      <div class="tokens">
+        <span class="token"><i class="swatch" style="background:#143b3c"></i>Deep tide · #143B3C</span>
+        <span class="token"><i class="swatch" style="background:#176f70"></i>Lagoon · #176F70</span>
+        <span class="token"><i class="swatch" style="background:#b7d6ca"></i>Sea glass · #B7D6CA</span>
+        <span class="token"><i class="swatch" style="background:#f0dfc2"></i>Warm sand · #F0DFC2</span>
+        <span class="token"><i class="swatch" style="background:#bb634d"></i>Sunset coral · #BB634D</span>
+        <span class="token"><i class="swatch" style="background:#fbf8f1"></i>Paper · #FBF8F1</span>
+      </div>
+      <ul>
+        <li><strong>Palette:</strong> contemporary coastal-inspired colors; not a claim about traditional Pangasinan design.</li>
+        <li><strong>Typography:</strong> system sans-serif fonts; no external font request; semantic heading order and comfortable line-height.</li>
+        <li><strong>Spacing:</strong> 4px base rhythm with CSS variables; repeated section, card, and control spacing uses shared tokens.</li>
+        <li><strong>Imagery:</strong> the hero and destination cards use photographs in <code>app/assets/</code>; CSS illustrations remain available for missing images. The static export does not optimize images. Verify image locations, alt text, credits, and licenses before publication.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Current assets and references</h2>
+      <p>These are user-supplied reference links, not confirmed image credits or reuse permissions. Verify each photograph's origin, license, and location before publication.</p>
+      <ul>
+        <li><strong>Hero:</strong> <code>app/assets/pangasinan.jpg</code> — <a href="https://www.flickr.com/photos/joelsalazar/2789047674">Flickr reference</a>.</li>
+        <li><strong>Hundred Islands:</strong> <code>app/assets/Hundred Islands, Alaminos.jpg</code> — <a href="https://www.tourism.gov.ph/destination/ilocos-region/pangasinan/">Department of Tourism</a>.</li>
+        <li><strong>Bolinao Lighthouse:</strong> <code>app/assets/Bolinao Lighthouse, Bolinao.jpg</code> — <a href="https://www.veue.ph/explore">Veue Explore</a>.</li>
+        <li><strong>Balungao Hot Spring:</strong> <code>app/assets/Balungao Hot Spring, Balungao.jpg</code> — <a href="https://ilovepangasinan.com/balungao-hilltop-adventure-rates-2023/">I Love Pangasinan</a>.</li>
+      </ul>
+      <p>Destination descriptions remain drafts; review their facts and confirm the identity and rights of each image before sharing.</p>
+    </section>
+
+    <section>
+      <h2>Atoms</h2>
+      <article class="component">
+        <p class="level">Atom · Button</p><h3>Visual preview</h3><span class="button">Primary action</span>
+        <p><strong>Purpose / usage:</strong> Native button for actions such as submitting the destination search. Secondary and quiet variants are available.</p>
+        <p><strong>Responsive behavior:</strong> Comfortable 46px minimum height and flexible text; layouts may expand the control when the container is narrow.</p>
+        <p><strong>Code reference:</strong> <code>components/atoms/button.tsx</code>. Example: <code>&lt;Button type="submit"&gt;Search&lt;/Button&gt;</code></p>
+      </article>
+      <article class="component">
+        <p class="level">Atom · Typography (Text)</p><h3>Visual preview</h3><p><strong style="font: bold 18pt Georgia,serif">A story worth sharing</strong></p>
+        <p><strong>Purpose / usage:</strong> Small semantic text primitive for headings and body copy; select the appropriate heading level for document structure.</p>
+        <p><strong>Responsive behavior:</strong> System fonts avoid download cost; fluid heading sizes and constrained reading lengths adapt to viewport width.</p>
+        <p><strong>Code reference:</strong> <code>components/atoms/typography.tsx</code>. Example: <code>&lt;Text as="h2"&gt;Places to discover&lt;/Text&gt;</code></p>
+      </article>
+      <article class="component">
+        <p class="level">Atom · Color tokens</p><h3>Visual preview</h3><div class="tokens"><i class="swatch" style="background:#143b3c"></i><i class="swatch" style="background:#176f70"></i><i class="swatch" style="background:#b7d6ca"></i><i class="swatch" style="background:#f0dfc2"></i><i class="swatch" style="background:#bb634d"></i></div>
+        <p><strong>Purpose / usage:</strong> Shared CSS custom properties establish the interface palette and maintain consistent colors across components.</p>
+        <p><strong>Responsive behavior:</strong> Tokens are viewport-independent; color contrast is maintained across screen sizes and states.</p>
+        <p><strong>Code reference:</strong> <code>app/globals.css</code> and <code>components/atoms/color-token-list.tsx</code>. Example: <code>background: var(--color-paper)</code>.</p>
+      </article>
+      <article class="component">
+        <p class="level">Atom · Icon</p><h3>Visual preview</h3><p style="color:#176f70;font-size:20pt" aria-hidden="true">⌕　→　✦</p>
+        <p><strong>Purpose / usage:</strong> Inline SVG search, arrow, and decorative accent icons; icons are hidden from assistive technology when adjacent text gives the meaning.</p>
+        <p><strong>Responsive behavior:</strong> Scales with its size prop; no icon-font or third-party image request.</p>
+        <p><strong>Code reference:</strong> <code>components/atoms/icon.tsx</code>. Example: <code>&lt;Icon name="search" size={20} /&gt;</code></p>
+      </article>
+      <article class="component">
+        <p class="level">Atom · HeritageImage</p><h3>Visual preview</h3><div class="preview"><div class="art" aria-hidden="true"></div><div class="preview-copy"><small>Image frame</small><p>Illustrative placeholder</p></div></div>
+        <p><strong>Purpose / usage:</strong> Image frame showing an explicit abstract placeholder, or a real local Next Image asset with supplied alternative text.</p>
+        <p><strong>Responsive behavior:</strong> Fluid frame crops the photo within a consistent image area; images are unoptimized in the static export.</p>
+        <p><strong>Code reference:</strong> <code>components/atoms/heritage-image.tsx</code>. Example: <code>&lt;HeritageImage alt="" scene="island" /&gt;</code></p>
+      </article>
+    </section>
+
+    <section>
+      <h2>Molecules</h2>
+      <article class="component">
+        <p class="level">Molecule · HeritageCard</p><h3>Visual preview</h3><div class="preview"><img class="preview-photo" src="../app/assets/Hundred Islands, Alaminos.jpg" alt="Islands and a pier surrounded by turquoise water"><div class="preview-copy"><small>Alaminos · Pangasinan</small><h3>Hundred Islands</h3><p>Draft description · verify before publishing.</p><p>Reference: <a href="https://www.tourism.gov.ph/destination/ilocos-region/pangasinan/">Department of Tourism</a></p></div></div>
+        <p><strong>Purpose / usage:</strong> Destination preview composed of photo or placeholder, place name, town, draft description, verification status, and reference link; use in the heritage grid.</p>
+        <p><strong>Responsive behavior:</strong> Card fills its grid cell; grid changes from one column to two at 640px and three at 960px.</p>
+        <p><strong>Code reference:</strong> <code>components/molecules/heritage-card.tsx</code>. Example: <code>&lt;HeritageCard site={site} /&gt;</code></p>
+      </article>
+      <article class="component">
+        <p class="level">Molecule · SearchForm</p><h3>Visual preview</h3><div class="nav-preview"><span>⌕</span><span style="flex:1">Search a place or town</span><span class="button">Search</span></div>
+        <p><strong>Purpose / usage:</strong> Labeled search control that submits the entered place/town query to its parent organism.</p>
+        <p><strong>Responsive behavior:</strong> Input and button sit together where space allows and stack at narrow widths; label remains available to screen readers.</p>
+        <p><strong>Code reference:</strong> <code>components/molecules/search-form.tsx</code>. Example: <code>&lt;SearchForm onSearch={setQuery} /&gt;</code></p>
+      </article>
+      <article class="component">
+        <p class="level">Molecule · NavigationItem</p><h3>Visual preview</h3><nav class="nav-preview" aria-label="Example navigation"><span>Destinations</span><span>Components</span><span>Manual</span></nav>
+        <p><strong>Purpose / usage:</strong> Site link with optional <code>aria-current</code> state; use as a child of a navigation landmark.</p>
+        <p><strong>Responsive behavior:</strong> Text links wrap on small screens; hit areas and visible focus are retained without hover dependency.</p>
+        <p><strong>Code reference:</strong> <code>components/molecules/navigation-item.tsx</code>. Example: <code>&lt;NavigationItem href="/manual/" label="Manual" /&gt;</code></p>
+      </article>
+    </section>
+
+    <section>
+      <h2>Organisms</h2>
+      <article class="component">
+        <p class="level">Organism · HeritageGrid</p><h3>Visual preview</h3><div class="preview"><div class="art" aria-hidden="true"></div><div class="preview-copy"><small>Places to discover</small><p>Search + destination cards + result count</p></div></div>
+        <p><strong>Purpose / usage:</strong> Searchable list that filters records by destination or town, announces result count, and explains when no matches exist.</p>
+        <p><strong>Responsive behavior:</strong> One/two/three columns at 640px/960px; each card remains readable inside its container.</p>
+        <p><strong>Code reference:</strong> <code>components/organisms/heritage-grid.tsx</code>. Example: <code>&lt;HeritageGrid sites={heritageSites} /&gt;</code></p>
+      </article>
+      <article class="component">
+        <p class="level">Organism · HeaderNavigation</p><h3>Visual preview</h3><nav class="nav-preview" aria-label="Example header"><strong>Pangasinan Heritage</strong><span>Destinations</span><span>Components</span><span>Manual</span></nav>
+        <p><strong>Purpose / usage:</strong> Site identity and primary links; shared across routes inside the site template.</p>
+        <p><strong>Responsive behavior:</strong> Brand and links wrap on narrow screens; no JavaScript menu or hover-only interaction.</p>
+        <p><strong>Code reference:</strong> <code>components/organisms/header-navigation.tsx</code>.</p>
+        <p><strong>Example usage:</strong> <code>&lt;HeaderNavigation /&gt;</code></p>
+      </article>
+      <article class="component">
+        <p class="level">Organism · HeroSection</p><h3>Visual preview</h3><div class="preview-copy"><small>A living place, shared with care</small><h3>Discover Pangasinan, one story at a time.</h3><span class="button">Explore destinations</span></div>
+        <p><strong>Purpose / usage:</strong> Homepage introduction, gateway photograph and reference, and primary action.</p>
+        <p><strong>Responsive behavior:</strong> Copy and photograph stack on phones and align as two columns at 640px.</p>
+        <p><strong>Code reference:</strong> <code>components/organisms/hero-section.tsx</code>.</p>
+        <p><strong>Example usage:</strong> <code>&lt;HeroSection /&gt;</code></p>
+      </article>
+    </section>
+
+    <section>
+      <h2>Templates and pages</h2>
+      <article class="component">
+        <p class="level">Template · SiteTemplate</p><h3>Rendered structure</h3><div class="nav-preview"><strong>Skip link · Header · Page content · Footer</strong></div>
+        <p><strong>Purpose / usage:</strong> Shared skip link, header, and footer frame for every route.</p>
+        <p><strong>Responsive behavior:</strong> Header and footer reflow their content; each page keeps its own responsive layout.</p>
+        <p><strong>Code reference:</strong> <code>components/templates/site-template.tsx</code> and <code>app/layout.tsx</code>.</p>
+        <p><strong>Example usage:</strong> <code>&lt;SiteTemplate&gt;{children}&lt;/SiteTemplate&gt;</code></p>
+      </article>
+      <article class="component">
+        <p class="level">Template · DocumentTemplate</p><h3>Rendered structure</h3><div class="preview-copy"><small>Page category</small><h3>Document title</h3><p>Introduction · document content</p></div>
+        <p><strong>Purpose / usage:</strong> Consistent page title, introduction, and content structure for long-form report/manual pages.</p>
+        <p><strong>Responsive behavior:</strong> Constrained reading measure; wide score tables scroll horizontally instead of shrinking text.</p>
+        <p><strong>Code reference:</strong> <code>components/templates/document-template.tsx</code>.</p>
+        <p><strong>Example usage:</strong> <code>&lt;DocumentTemplate eyebrow="Report" title="Selection" intro="Compare options"&gt;{children}&lt;/DocumentTemplate&gt;</code></p>
+      </article>
+      <article class="component">
+        <p class="level">Page · HomePage</p><h3>Rendered structure</h3><div class="preview-copy"><small>Hero → Searchable heritage grid → Care note</small><h3>Places to discover</h3></div>
+        <p><strong>Purpose / usage:</strong> Composes the hero, destinations, and content-verification note as the home page.</p>
+        <p><strong>Responsive behavior:</strong> Uses mobile-first shared containers and organism breakpoints.</p>
+        <p><strong>Code reference:</strong> <code>components/pages/home-page.tsx</code> and <code>app/page.tsx</code>.</p>
+        <p><strong>Example usage:</strong> <code>&lt;HomePage /&gt;</code></p>
+      </article>
+      <article class="component">
+        <p class="level">Page · ComponentCatalogPage</p><h3>Rendered structure</h3><div class="preview-copy"><small>Atoms → Molecules → Organisms</small><h3>Component library</h3></div>
+        <p><strong>Purpose / usage:</strong> Live rendered component gallery used to inspect and demonstrate the reusable library.</p>
+        <p><strong>Responsive behavior:</strong> Preview cards reflow at the shared breakpoints; each preview retains its own behavior.</p>
+        <p><strong>Code reference:</strong> <code>components/pages/component-catalog-page.tsx</code> and <code>app/components/page.tsx</code>.</p>
+        <p><strong>Example usage:</strong> <code>&lt;ComponentCatalogPage /&gt;</code></p>
+      </article>
+      <article class="component">
+        <p class="level">Pages · Manual and report</p><h3>Rendered structure</h3><div class="preview-copy"><small>Document template</small><h3>Manual / framework report</h3></div>
+        <p><strong>Purpose / usage:</strong> Provide the activity documentation as navigable site routes.</p>
+        <p><strong>Responsive behavior:</strong> Long-form content uses the reading-width container; comparison tables allow horizontal scrolling on small screens.</p>
+        <p><strong>Code reference:</strong> <code>components/pages/atomic-manual-page.tsx</code>, <code>components/pages/framework-report-page.tsx</code>, and their routes under <code>app/</code>.</p>
+        <p><strong>Example usage:</strong> <code>&lt;AtomicManualPage /&gt;</code> · <code>&lt;FrameworkReportPage /&gt;</code></p>
+      </article>
+    </section>
+
+    <section>
+      <h2>Responsive and accessibility guidance</h2>
+      <ul>
+        <li>Mobile-first base styles; 640px tablet and 960px desktop breakpoints. Layout also follows available container width.</li>
+        <li>Semantic landmarks, a keyboard skip link, visible focus, labeled inputs, a live result count, and descriptive empty state.</li>
+        <li>Text and action targets remain usable without hover. Reduced-motion preferences are respected.</li>
+        <li>These practices support WCAG 2.1 AA goals but do not constitute an audit or certification. Test with keyboard, screen reader, contrast tooling, and real devices.</li>
+      </ul>
+      <p class="warning"><strong>Content integrity:</strong> destination descriptions are marked as drafts. Verify facts and image locations, invite community review, and record image creators, credits, licenses, and permissions before publication. Reference links alone do not grant reuse rights.</p>
+    </section>
+
+    <section>
+      <h2>Run and extend</h2>
+      <ol>
+        <li>Install Node.js 18.17+ and npm, then run <code>npm install</code> and <code>npm run dev</code>.</li>
+        <li>Open <code>/components/</code> for the live visual preview and <code>/manual/</code> for the rendered manual.</li>
+        <li>Update <code>data/heritage-sites.ts</code>: provide slug, name, location, scene, description, source URL and label, and verification status. Import a local photo and provide <code>image: { src, alt }</code>, or omit it to use the illustration placeholder.</li>
+        <li>Keep descriptions marked as drafts until verified, and record each image's creator, source, license, and permission separately.</li>
+        <li>Compose from atoms to molecules, organisms, templates, and pages. Add styles using the shared CSS variables in <code>app/globals.css</code>.</li>
+        <li>Run <code>npm run lint</code> and <code>npm run build</code>; the static export appears in <code>out/</code>.</li>
+      </ol>
+    </section>
+  </body>
+</html>

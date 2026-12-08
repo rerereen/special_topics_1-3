@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Framework Selection Report — Pangasinan Heritage Showcase</title>
+    <style>
+      :root { color: #173c3d; background: #fff; font: 10.5pt/1.55 Arial, Helvetica, sans-serif; }
+      * { box-sizing: border-box; }
+      body { max-width: 900px; margin: 0 auto; padding: 2rem; }
+      h1 { margin: 0 0 .4rem; font-size: 30pt; line-height: 1.1; }
+      h2 { margin: 1.8rem 0 .5rem; border-bottom: 1px solid #d5dfd9; padding-bottom: .35rem; font-size: 17pt; }
+      h3 { margin-bottom: .3rem; }
+      .kicker { color: #176f70; font-size: 9pt; font-weight: bold; letter-spacing: .12em; text-transform: uppercase; }
+      .intro { max-width: 650px; color: #526565; font-size: 13pt; }
+      .decision { border-left: 4px solid #176f70; background: #eef4ed; padding: .8rem 1rem; }
+      .warning { border-left: 4px solid #bb634d; background: #f8ece5; padding: .8rem 1rem; }
+      table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 9pt; }
+      caption { padding: .5rem; font-weight: bold; text-align: left; }
+      th, td { border: 1px solid #cbd6d0; padding: .5rem; text-align: left; vertical-align: top; }
+      thead { background: #173c3d; color: white; }
+      tfoot { background: #eef4ed; font-weight: bold; }
+      a { color: #176f70; overflow-wrap: anywhere; }
+      li { margin: .35rem 0; }
+      .muted { color: #526565; font-size: 9pt; }
+      @page { size: A4; margin: 16mm; }
+      @media print {
+        body { max-width: none; padding: 0; }
+        h2, h3 { break-after: avoid; }
+        tr, .decision, .warning { break-inside: avoid; }
+        a { color: #173c3d; }
+      }
+      @media (max-width: 640px) {
+        body { padding: 1rem; }
+        table { font-size: 8pt; }
+        th, td { padding: .35rem; }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <p class="kicker">Activity 1 · Deliverable 1.1</p>
+      <h1>Framework Selection Report</h1>
+      <p class="intro">The Pangasinan Heritage Digital Showcase · React with Next.js 14 App Router compared with Vue and Nuxt.js 3.</p>
+    </header>
+
+    <section>
+      <h2>Decision</h2>
+      <p class="decision"><strong>Selected for this coursework: React with Next.js 14 App Router.</strong> Its file-based routes and supported static export fit a mostly read-only showcase that should deploy as static files. Server Components can keep most page composition outside the browser bundle; the search filter is the one small interactive client area.</p>
+      <p class="warning"><strong>Public-deployment warning:</strong> Next.js 14 is pinned because the activity requires it. Vercel's May 7, 2026 security notice says all Next.js 14.x versions are affected and recommends 15.5.18 or 16.2.6. Do not publicly deploy this Next.js 14 prototype; upgrade to a currently supported, patched release and retest first. Static export removes the Next.js server requirement at runtime, but it does not make an unsupported build dependency safe.</p>
+    </section>
+
+    <section>
+      <h2>Scoring method</h2>
+      <p>Scores use a 1–5 scale (5 = strongest fit); weights total 100%. Weighted total = sum of (criterion weight × score ÷ 5), expressed as a percentage. Ratings are an explicit project-fit judgment based on the cited framework capabilities, not benchmark measurements or claims that either ecosystem is universally superior.</p>
+      <table>
+        <caption>Project-fit ratings and weighted comparison</caption>
+        <thead><tr><th>Criterion</th><th>Weight</th><th>React + Next.js 14</th><th>Vue + Nuxt.js 3</th><th>Reason for rating</th></tr></thead>
+        <tbody>
+          <tr><th>Bundle size and performance</th><td>20%</td><td>4.5 / 5</td><td>4.5 / 5</td><td>Both support static delivery and SSR/SSG patterns; no measured bundle comparison is available.</td></tr>
+          <tr><th>Developer velocity</th><td>15%</td><td>4.5 / 5</td><td>4.5 / 5</td><td>Both have routing and reusable-component workflows; actual velocity depends on team experience.</td></tr>
+          <tr><th>Official documentation</th><td>10%</td><td>4.5 / 5</td><td>4.5 / 5</td><td>Both frameworks provide official documentation; no documentation coverage count is claimed.</td></tr>
+          <tr><th>Learning curve</th><td>10%</td><td>4.0 / 5</td><td>4.0 / 5</td><td>Both introduce framework-specific conventions; learning effort depends on team experience.</td></tr>
+          <tr><th>Component architecture</th><td>10%</td><td>4.5 / 5</td><td>4.5 / 5</td><td>Both support reusable composition; React is directly required by the selected approach.</td></tr>
+          <tr><th>Framework ecosystem</th><td>10%</td><td>4.5 / 5</td><td>4.5 / 5</td><td>Both ecosystems support reusable composition; this is a qualitative project-fit rating, not a package count.</td></tr>
+          <tr><th>Suitability for this project</th><td>25%</td><td>5.0 / 5</td><td>4.5 / 5</td><td>Next.js 14 App Router static export aligns with the assignment and static deployment goal.</td></tr>
+        </tbody>
+        <tfoot><tr><th colspan="2">Weighted total</th><td>91.5 / 100</td><td>89.0 / 100</td><td>Next.js leads by 2.5 points under this rubric.</td></tr></tfoot>
+      </table>
+    </section>
+
+    <section>
+      <h2>What the comparison means</h2>
+      <ul>
+        <li><strong>Performance and bundle:</strong> Next.js 14 documents static HTML export and React Server Components, which can avoid sending unnecessary client JavaScript. Nuxt 3 documents static generation and universal rendering too. No bundle-size winner is asserted: actual transfer size depends on implementation, images, routes, and client-side dependencies, and must be measured from equivalent builds.</li>
+        <li><strong>Velocity and learning:</strong> both options provide framework-level routing and static-site capabilities. Next.js follows React's JSX and component model; Nuxt adds Vue single-file components and conventions. Scores do not assume prior familiarity or measured development time; actual velocity depends on the team.</li>
+        <li><strong>Ecosystem, architecture, and support:</strong> the component split maps cleanly to either framework. Both provide official framework documentation and established component patterns; no package counts or support guarantees are inferred.</li>
+        <li><strong>Deployment and accessibility:</strong> both frameworks can generate static output. Accessibility comes from semantic markup, contrast, keyboard behavior, testing, and content—not from choosing React or Vue alone.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Conclusion</h2>
+      <p>Under the stated weights, Next.js 14 scores 91.5 and Nuxt.js 3 scores 89.0. Choose Next.js for this assignment because its static export, App Router structure, and required React component approach directly support the showcase. Nuxt remains a credible alternative and is close on performance and architecture. The Next.js 14 security support caveat overrides the score for production: use a currently patched version before public deployment.</p>
+    </section>
+
+    <section>
+      <h2>Sources and verification</h2>
+      <ol>
+        <li>Next.js 14, <a href="https://nextjs.org/docs/14/app/building-your-application/deploying/static-exports">Static Exports</a>: static export output, Server Components, and deployment constraints.</li>
+        <li>Next.js 14, <a href="https://nextjs.org/docs/14/app">App Router</a>: file-based routing and App Router concepts.</li>
+        <li>Nuxt 3, <a href="https://nuxt.com/docs/3.x/guide/concepts/rendering">Rendering Modes</a>: universal rendering, hybrid rendering, and static prerendering.</li>
+        <li>Vercel, <a href="https://vercel.com/changelog/next-js-may-2026-security-release">Next.js May 2026 security release</a>, published May 7, 2026: affected versions and recommended patched releases.</li>
+        <li>Vue, <a href="https://vuejs.org/guide/scaling-up/tooling.html">Tooling</a>: official project tooling and IDE guidance.</li>
+      </ol>
+      <p class="muted">This report evaluates the options for the Pangasinan Heritage Digital Showcase activity. Re-check framework support advisories before reuse.</p>
+    </section>
+  </body>
+</html>
